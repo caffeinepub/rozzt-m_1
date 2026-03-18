@@ -1,0 +1,139 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "GeneralSans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0rem;
+    /* Dark luxury palette */
+    --background: 0.09 0 0;
+    --foreground: 0.97 0 0;
+    --card: 0.11 0 0;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.14 0 0;
+    --popover-foreground: 0.97 0 0;
+    --primary: 0.97 0 0;
+    --primary-foreground: 0.09 0 0;
+    --secondary: 0.14 0 0;
+    --secondary-foreground: 0.97 0 0;
+    --muted: 0.14 0 0;
+    --muted-foreground: 0.48 0.005 270;
+    --accent: 0.2 0 0;
+    --accent-foreground: 0.97 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.2 0 0;
+    --input: 0.2 0 0;
+    --ring: 0.6 0 0;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.11 0 0;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.97 0 0;
+    --sidebar-primary-foreground: 0.09 0 0;
+    --sidebar-accent: 0.14 0 0;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.2 0 0;
+    --sidebar-ring: 0.6 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "GeneralSans", "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .rozz-heading {
+    font-family: "Playfair Display", "Georgia", serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .rozz-nav {
+    font-family: "GeneralSans", sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .rozz-label {
+    font-family: "GeneralSans", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .rozz-btn-outline {
+    display: inline-block;
+    border: 1px solid oklch(var(--foreground));
+    color: oklch(var(--foreground));
+    background: transparent;
+    padding: 0.875rem 2.5rem;
+    font-family: "GeneralSans", sans-serif;
+    font-weight: 500;
+    font-size: 0.6875rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .rozz-btn-outline:hover {
+    background: oklch(var(--foreground));
+    color: oklch(var(--background));
+  }
+
+  .rozz-btn-solid {
+    display: inline-block;
+    border: 1px solid oklch(var(--foreground));
+    color: oklch(var(--background));
+    background: oklch(var(--foreground));
+    padding: 0.875rem 2.5rem;
+    font-family: "GeneralSans", sans-serif;
+    font-weight: 500;
+    font-size: 0.6875rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .rozz-btn-solid:hover {
+    background: transparent;
+    color: oklch(var(--foreground));
+  }
+
+  .product-card:hover .product-overlay {
+    opacity: 1;
+  }
+
+  .product-card:hover .product-image {
+    transform: scale(1.04);
+  }
+}
